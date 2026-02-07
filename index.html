@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Jim ❤️</title>
+    <style>
+        /* Pura screen pink */
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #ffafbd; 
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        #container {
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            z-index: 10;
+            width: 85%;
+            max-width: 320px;
+        }
+
+        /* GIF-er bodole boro Emoji */
+        .main-emoji {
+            font-size: 80px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        h1 {
+            color: #d81b60;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+            min-height: 120px; /* Space for buttons to grow */
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        #yesBtn { background-color: #4caf50; color: white; }
+        #noBtn { background-color: #f44336; color: white; }
+
+        /* Floating 💕 Animation */
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            font-size: 25px;
+            animation: floatUp 4s linear forwards;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Jim-er Note Style */
+        #valentineNote {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #e8f5e9;
+            border-radius: 10px;
+            color: #2e7d32;
+            font-size: 16px;
+            line-height: 1.5;
+            text-align: left;
+            border-left: 5px solid #4caf50;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <div id="stickerDisplay" class="main-emoji">😻</div>
+        
+        <h1 id="question">Will you be my Valentine, Jim? 💕</h1>
+        
+        <div class="buttons" id="btnGroup">
+            <button id="yesBtn" onclick="celebrate()">Yes</button>
+            <button id="noBtn" onclick="handleNo()">No</button>
+        </div>
+
+        <div id="valentineNote">
+            <p><strong>Hi Jim, My PUKU 💕</strong></p>
+            <p>You make every day brighter! I'm so lucky to have you in my life. Let's make this Valentine's special together. See you in valentines day ❤️</p>
+            <p style="text-align:right;"><em>- With Love Raken</em></p>
+        </div>
+    </div>
+
+    <script>
+        let noCount = 0;
+
+        // 💕 Floating hearts generator
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '💕';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 4000);
+        }
+
+        setInterval(createHeart, 300);
+
+        function handleNo() {
+            noCount++;
+            const noBtn = document.getElementById("noBtn");
+            const yesBtn = document.getElementById("yesBtn");
+            const msgs = ["Really?", "Jim, please!", "Sure?", "💔", "Last chance!"];
+            
+            if (noCount < 6) {
+                noBtn.innerHTML = msgs[noCount-1];
+                noBtn.style.transform = `scale(${Math.max(0.4, 1 - noCount * 0.15)})`;
+                yesBtn.style.transform = `scale(${1 + noCount * 0.45})`; // Growing video-style
+            } else {
+                noBtn.style.display = 'none';
+            }
+        }
+
+        function celebrate() {
+            document.getElementById("btnGroup").style.display = "none";
+            document.getElementById("valentineNote").style.display = "block";
+            document.getElementById("question").innerHTML = "I knew you would say yes! 🥹🙂🫶🏻";
+            document.getElementById("stickerDisplay").innerHTML = "😽";
+            
+            // Screen color extra pink on success
+            document.body.style.backgroundColor = "#ff85a2";
+        }
+    </script>
+</body>
+</html>
